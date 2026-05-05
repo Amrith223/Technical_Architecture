@@ -24,6 +24,7 @@ A high-throughput signal ingestion backend built with FastAPI and AWS.
 | Cache | Redis (fakeredis for local) |
 | Cloud | AWS (eu-north-1) |
 
+```
 ## Architecture
 Client → POST /api/signals
 ↓
@@ -41,6 +42,7 @@ Debounce logic (10s window per Component ID)
 │  DynamoDB Aggregations          │  ← timeseries counts
 │  S3 Data Lake                   │  ← full audit log
 └─────────────────────────────────┘
+```
 
 ## Design Patterns
 
@@ -85,14 +87,17 @@ curl -X POST http://127.0.0.1:8000/api/signals \
 ```
 
 ## Project Structure
+
+```
 signal-ingestion/
 └── app/
-├── main.py          # FastAPI app + ingestion endpoint
-├── queue.py         # In-memory bounded queue
-├── debounce.py      # Debounce worker + background thread
-├── dynamo.py        # DynamoDB read/write
-├── s3_sink.py       # S3 raw signal storage
-├── cache.py         # Redis hot-path cache
-├── aggregations.py  # Timeseries aggregation
-├── alerting.py      # Strategy pattern — alert types
-└── workflow.py      # State pattern — incident lifecycle
+    ├── main.py          # FastAPI app + ingestion endpoint
+    ├── queue.py         # In-memory bounded queue
+    ├── debounce.py      # Debounce worker + background thread
+    ├── dynamo.py        # DynamoDB read/write
+    ├── s3_sink.py       # S3 raw signal storage
+    ├── cache.py         # Redis hot-path cache
+    ├── aggregations.py  # Timeseries aggregation
+    ├── alerting.py      # Strategy pattern — alert types
+    └── workflow.py      # State pattern — incident lifecycle
+```
